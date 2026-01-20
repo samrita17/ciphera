@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lightweight Post-Quantum Secure Chat</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <!-- Sidebar (UI-only, single-room demo) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">Chats</div>
+        <div class="chat-list">
+            <div class="chat-item active">Secure Room</div>
+        </div>
+    </aside>
+
+    <!-- Main Chat -->
+    <main class="chat-main">
+
+  <header class="chat-header">
+    <h3>Secure Chat Room</h3>
+    <button id="modeBtn" class="mode-btn lightweight">
+      🔐 <span id="modeLabel">KYBER512</span>
+    </button>
+  </header>
+
+  <!-- CHAT SCROLL AREA -->
+  <div class="chat-scroll-wrapper">
+    <div class="messages-container" id="messagesContainer"></div>
+  </div>
+
+  <!-- INPUT -->
+  <footer class="chat-footer">
+    <div class="message-input-container">
+      <input
+        type="text"
+        id="messageInput"
+        class="message-input"
+        placeholder="Type a message..."
+      />
+      <button class="send-btn" id="sendBtn">➤</button>
+    </div>
+  </footer>
+
+  <!-- DASHBOARD SCROLL AREA -->
+  <section class="dashboard-scroll-wrapper">
+    <h3>📊 Security Performance Dashboard</h3>
+
+    <!-- Transparency -->
+    <div id="pqTransparency" class="pq-box"></div>
+
+    <!-- Metrics -->
+    <canvas id="handshakeChart"></canvas>
+    <canvas id="cpuChart"></canvas>
+
+    <!-- Event logs -->
+    <div id="backendFlow" class="event-log"></div>
+  </section>
+
+</main>
+
+</div>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- App -->
+<script src="script.js"></script>
+
+</body>
+</html>
