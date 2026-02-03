@@ -1,9 +1,8 @@
-from typing import Dict
-from fastapi import WebSocket
+connections = {}
 
 class Connection:
-    def __init__(self, websocket: WebSocket, cipher):
-        self.ws = websocket
+    def __init__(self, ws, cipher):
+        self.ws = ws
         self.cipher = cipher
-
-connections: Dict[str, Connection] = {}
+        self.features = None
+        self.threat = None

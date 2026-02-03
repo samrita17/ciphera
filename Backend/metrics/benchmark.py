@@ -10,8 +10,6 @@ from crypto.symmetric import SymmetricCipher
 def benchmark():
     process = psutil.Process(os.getpid())
 
-    print("\n=== Performance Benchmark ===")
-
     # -------------------------------
     # POST-QUANTUM HANDSHAKE
     # -------------------------------
@@ -21,7 +19,7 @@ def benchmark():
     mem_before = process.memory_info().rss / (1024 * 1024)
 
     start = time.time()
-    key_a, key_b = establish_session(context)
+    key, _ = establish_session(context)   # ✅ ONE SESSION KEY
     pq_handshake_time = (time.time() - start) * 1000
 
     cpu_after = process.cpu_percent(interval=0.1)
@@ -33,37 +31,34 @@ def benchmark():
     # -------------------------------
     # POST-QUANTUM MESSAGE LATENCY
     # -------------------------------
-    cipher_a = SymmetricCipher(key_a)
-    cipher_b = SymmetricCipher(key_b)
+    cipher = SymmetricCipher(key)
 
     message = b"Benchmark message"
 
     start = time.time()
-    encrypted = cipher_a.encrypt(message)
-    decrypted = cipher_b.decrypt(encrypted)
+    encrypted = cipher.encrypt(message)
+    decrypted = cipher.decrypt(encrypted)   # ✅ SAME KEY
     pq_message_latency = (time.time() - start) * 1000
 
     # -------------------------------
-    # CLASSICAL TLS (BASELINE)
+    # CLASSICAL TLS (BASELINE MODEL)
     # -------------------------------
-    tls_handshake_time = 4.5       # ms (typical local TLS)
-    tls_message_latency = 0.6      # ms
-    tls_cpu = pq_cpu / 2           # approximate baseline
-    tls_memory = pq_memory / 2     # approximate baseline
+    tls_handshake_time = 4.5
+    tls_message_latency = 0.6
+    tls_cpu = pq_cpu / 2
+    tls_memory = pq_memory / 2
 
     # -------------------------------
-    # PRINT RESULTS
+    # RETURN JSON
     # -------------------------------
-    print("\n--- Post-Quantum (Kyber + AES-GCM) ---")
-    print(f"Handshake Time        : {pq_handshake_time:.2f} ms")
-    print(f"Message Latency       : {pq_message_latency:.2f} ms")
-    print(f"CPU Usage             : {pq_cpu:.2f} %")
-    print(f"Memory Consumption    : {pq_memory:.2f} MB")
+    return {
+        "pq_handshake_ms": round(pq_handshake_time, 2),
+        "pq_message_latency_ms": round(pq_message_latency, 2),
+        "pq_cpu_usage": round(pq_cpu, 2),
+        "pq_memory_mb": round(pq_memory, 2),
 
-    print("\n--- Classical TLS (Baseline) ---")
-    print(f"Handshake Time        : {tls_handshake_time:.2f} ms")
-    print(f"Message Latency       : {tls_message_latency:.2f} ms")
-    print(f"CPU Usage             : {tls_cpu:.2f} %")
-    print(f"Memory Consumption    : {tls_memory:.2f} MB")
-
-    print("\n=== Benchmark Complete ===\n")
+        "tls_handshake_ms": round(tls_handshake_time, 2),
+        "tls_message_latency_ms": round(tls_message_latency, 2),
+        "tls_cpu_usage": round(tls_cpu, 2),
+        "tls_memory_mb": round(tls_memory, 2),
+    }

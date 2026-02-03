@@ -1,39 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lightweight Post-Quantum Secure Chat</title>
-    <link rel="stylesheet" href="index.css">
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lightweight Post-Quantum Secure Chat</title>
+  <link rel="stylesheet" href="index.css" />
 
+  <style>
+    /* ================================
+       DASHBOARD GRID LAYOUT
+    ================================ */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1e1e1e;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .metrics-table th,
+    .metrics-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #333;
+    }
+
+    .metrics-table th {
+      background: #2a2a2a;
+      font-weight: 600;
+    }
+
+    .metrics-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .metrics-table td {
+      color: #ccc;
+    }
+
+    .metrics-table td.value {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .chart-box {
+      background: #121212;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
 <div class="chat-container">
 
-    <!-- Sidebar (UI-only, single-room demo) -->
-    <aside class="sidebar">
-        <div class="sidebar-header">Chats</div>
-        <div class="chat-list">
-            <div class="chat-item active">Secure Room</div>
-        </div>
-    </aside>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">Chats</div>
+    <div class="chat-list">
+      <div class="chat-item active">Secure Room</div>
+    </div>
+  </aside>
 
-    <!-- Main Chat -->
-    <main class="chat-main">
+  <!-- Main Chat -->
+  <main class="chat-main">
 
-  <header class="chat-header">
-    <h3>Secure Chat Room</h3>
-    <button id="modeBtn" class="mode-btn lightweight">
-      🔐 <span id="modeLabel">KYBER512</span>
-    </button>
-  </header>
+    <header class="chat-header">
+      <h3>Secure Chat Room</h3>
+      <button id="modeBtn" class="mode-btn lightweight">
+        <span id="modeLabel">KYBER512</span>
+      </button>
+    </header>
 
-  <!-- CHAT SCROLL AREA -->
-  <div class="chat-scroll-wrapper">
-    <div class="messages-container" id="messagesContainer"></div>
-  </div>
+    <!-- CHAT SCROLL AREA -->
+    <div class="chat-scroll-wrapper">
+      <div class="messages-container" id="messagesContainer"></div>
+    </div>
 
-  <!-- INPUT -->
+    <!-- INPUT -->
   <footer class="chat-footer">
     <div class="message-input-container">
       <input
@@ -46,23 +98,68 @@
     </div>
   </footer>
 
-  <!-- DASHBOARD SCROLL AREA -->
-  <section class="dashboard-scroll-wrapper">
-    <h3>📊 Security Performance Dashboard</h3>
+  <!-- ✅ DRAG RESIZER BAR -->
+  <div id="dragHandle"></div>
 
-    <!-- Transparency -->
-    <div id="pqTransparency" class="pq-box"></div>
+  <!-- DASHBOARD -->
+  <section id="dashboardPanel" class="dashboard-scroll-wrapper">
 
-    <!-- Metrics -->
-    <canvas id="handshakeChart"></canvas>
-    <canvas id="cpuChart"></canvas>
+      <!-- Transparency -->
+      <div id="pqTransparency" class="pq-box"></div>
 
-    <!-- Event logs -->
-    <div id="backendFlow" class="event-log"></div>
-  </section>
+      <!-- GRID: CHART + TABLE -->
+      <div class="dashboard-grid">
 
-</main>
+        <!-- Charts -->
+        <div class="chart-box">
+          <canvas id="handshakeChart"></canvas>
+          <canvas id="cpuChart"></canvas>
+        </div>
 
+        <!-- Comparison Table -->
+        <div>
+          <h4>Classical TLS vs Post-Quantum TLS</h4>
+
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Classical TLS</th>
+                <th>Post-Quantum TLS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Handshake Time (ms)</td>
+                <td id="tlsHandshake" class="value">–</td>
+                <td id="pqHandshake" class="value">–</td>
+              </tr>
+              <tr>
+                <td>CPU Usage (%)</td>
+                <td id="tlsCpu" class="value">–</td>
+                <td id="pqCpu" class="value">–</td>
+              </tr>
+              <tr>
+                <td>Memory (MB)</td>
+                <td id="tlsMemory" class="value">–</td>
+                <td id="pqMemory" class="value">–</td>
+              </tr>
+              <tr>
+                <td>Latency (ms)</td>
+                <td id="tlsLatency" class="value">–</td>
+                <td id="pqLatency" class="value">–</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Event logs -->
+      <div id="backendFlow" class="event-log"></div>
+    </section>
+
+  </main>
 </div>
 
 <!-- Libraries -->

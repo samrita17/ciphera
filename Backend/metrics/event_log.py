@@ -1,12 +1,16 @@
 import time
 
-EVENTS = []
+_events = []
 
-def log_event(event: str):
-    EVENTS.append({
-        "event": event,
+def log_event(msg: str):
+    entry = {
+        "event": msg,
         "time": round(time.time(), 2)
-    })
+    }
+    _events.append(entry)
+
+    # ADD THIS LINE
+    print(f"[EVENT] {msg}")
 
 def get_events():
-    return EVENTS[-50:]
+    return _events[-50:]

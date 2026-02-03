@@ -54,7 +54,17 @@ body {
     flex: 1;
     display: flex;
     flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
 }
+
+/* Chat scroll area becomes resizable */
+.chat-scroll-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
 
 .chat-header {
     padding: 15px;
@@ -276,12 +286,13 @@ body {
 
 /* Dashboard scroll */
 .dashboard-scroll-wrapper {
-    height: 35vh;              /* adjustable */
+    height: 300px; /* Default starting size */
     overflow-y: auto;
     padding: 16px;
     border-top: 1px solid #333;
     background: #121212;
 }
+
 
 /* Transparency box */
 .pq-box {
@@ -304,4 +315,73 @@ body {
 .messages-container {
     display: flex;
     flex-direction: column;
+}
+
+/* Dashboard grid: charts + table */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 16px;
+    align-items: start;
+}
+
+/* Table panel */
+.table-panel {
+    background: #1a1a1a;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.table-panel h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Benchmark table */
+.benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+    border: 1px solid #333;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.benchmark-table th {
+    background: #222;
+    font-weight: 600;
+}
+
+.benchmark-table tr:nth-child(even) {
+    background: #181818;
+}
+
+.benchmark-table tr:nth-child(odd) {
+    background: #141414;
+}
+
+/* ================================
+   DRAG RESIZE HANDLE
+================================ */
+
+#dragHandle {
+    height: 6px;
+    background: #333;
+    cursor: row-resize;
+    transition: background 0.2s ease;
+}
+
+#dragHandle:hover {
+    background: var(--primary);
+}
+
+/* Dashboard must resize smoothly */
+.dashboard-scroll-wrapper {
+    resize: none;
+    min-height: 150px;
+    max-height: 80vh;
 }
